@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <world name="sdf_slam_test">
+    <include>
+      <uri>model://sun</uri>
+    </include>
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+
+    <!-- Simple structured environment with loop closure opportunity -->
+    <model name="walls">
+      <static>true</static>
+      
+      <!-- Outer boundary -->
+      <link name="wall1">
+        <pose>5 0 1 0 0 0</pose>
+        <collision name="c1"><geometry><box><size>0.2 10 2</size></box></geometry></collision>
+        <visual name="v1"><geometry><box><size>0.2 10 2</size></box></geometry></visual>
+      </link>
+      <link name="wall2">
+        <pose>-5 0 1 0 0 0</pose>
+        <collision name="c2"><geometry><box><size>0.2 10 2</size></box></geometry></collision>
+        <visual name="v2"><geometry><box><size>0.2 10 2</size></box></geometry></visual>
+      </link>
+      <link name="wall3">
+        <pose>0 5 1 0 0 0</pose>
+        <collision name="c3"><geometry><box><size>10 0.2 2</size></box></geometry></collision>
+        <visual name="v3"><geometry><box><size>10 0.2 2</size></box></geometry></visual>
+      </link>
+      <link name="wall4">
+        <pose>0 -5 1 0 0 0</pose>
+        <collision name="c4"><geometry><box><size>10 0.2 2</size></box></geometry></collision>
+        <visual name="v4"><geometry><box><size>10 0.2 2</size></box></geometry></visual>
+      </link>
+
+      <!-- Inner central pillar to create a loop -->
+      <link name="pillar">
+        <pose>0 0 1 0 0 0</pose>
+        <collision name="c5"><geometry><box><size>2 2 2</size></box></geometry></collision>
+        <visual name="v5"><geometry><box><size>2 2 2</size></box></geometry></visual>
+      </link>
+    </model>
+  </world>
+</sdf>
